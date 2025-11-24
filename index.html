@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sorry my Mohtarma my heart my darling 🧸💗</title>
+  <style>
+    :root {
+      --pink-bg:#ffd7e8;
+      --pink-light:#ffe6f2;
+      --pink-dark:#ff9ecb;
+      --card:#ffffffcc;
+      --text:#4a4a4a;
+    }
+    *{box-sizing:border-box; font-family:'Poppins', sans-serif;}
+    body{
+      margin:0;
+      background:linear-gradient(180deg, var(--pink-light), var(--pink-bg));
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+      color:var(--text);
+    }
+    .wrap{
+      width:95%; max-width:850px;
+      background:var(--card);
+      border-radius:22px;
+      padding:30px;
+      box-shadow:0 20px 50px rgba(255,150,200,0.35);
+      border:2px solid var(--pink-dark);
+    }
+    header{
+      display:flex; align-items:center; gap:20px;
+    }
+    .teddy{
+      width:100px; height:100px;
+      /* GitHub Pages ready image: put h.jpg in repo root */
+      background:url('h.jpg');
+      background-size:cover;
+      border-radius:12px;
+    }
+    h1{margin:0; font-size:24px; font-weight:700; color:#ff4f9b;}
+    p.lead{margin:6px 0 0; opacity:0.7;}
+    .card{
+      margin-top:20px;
+      padding:20px;
+      background:#fff;
+      border-radius:14px;
+      border:1px solid #ffc1dd;
+    }
+    label{font-size:14px; font-weight:600; color:#ff6daa}
+    input, textarea{
+      width:100%; padding:12px; border-radius:10px;
+      border:1px solid #ffb5d6; margin-top:6px;
+      background:#fff5fa;
+      outline:none;
+    }
+    textarea{min-height:120px; resize:vertical;}
+    .center{display:flex; gap:12px; margin-top:16px; flex-wrap:wrap;}
+    .btn{
+      padding:12px 18px; border-radius:10px;
+      font-weight:700; cursor:pointer; border:none;
+      background:linear-gradient(90deg,#ff77b7,#ffa3d4);
+      color:white;
+      box-shadow:0 6px 15px rgba(255,120,180,0.4);
+    }
+    .btn.secondary{background:white; color:#ff4f9b; border:2px solid #ffb5d6}
+    .preview{
+      display:none; margin-top:16px; padding:16px;
+      background:#fff0f7; border-radius:14px;
+      border:1px solid #ffc1dd;
+    }
+    .compliments-box{
+      margin-top:20px;
+      background:#ffffffc7;
+      border-radius:14px;
+      padding:16px;
+      border:2px dashed #ffb5d6;
+    }
+    .compliment-line{
+      padding:10px 14px;
+      margin:6px 0;
+      background:#ffe6f3;
+      border-radius:12px;
+      border:1px solid #ffc1dd;
+      font-size:14px;
+      font-weight:500;
+    }
+    #confetti{
+      position:fixed; left:0; top:0; width:100%; height:100%; pointer-events:none; z-index:1000;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+  <div class="wrap">
+    <header>
+      <div class="teddy"></div>
+      <div>
+        <h1> Sorry 💗🧸</h1>
+        <p class="lead">Apke lie banai hai, kya dekhri hain</p>
+      </div>
+    </header>
+
+    <div class="card">
+      <label>Friend Name</label>
+      <input id="toName" value="ASHBA MOHTARMA" />
+      <label style="margin-top:14px">Your Name</label>
+      <input id="fromName" value="Hasan" />
+      <label style="margin-top:14px">Your Sorry Message</label>
+      <textarea id="message">Hey Sweet heart, I’m really sorry. </textarea>
+
+      <div class="center">
+        <button class="btn" id="sendBtn">Send Sorry 💗</button>
+        <button class="btn secondary" id="randomBtn">maaf krden bhae</button>
+        <button class="btn secondary" id="compBtn">Compliments</button>
+      </div>
+
+      <div class="preview" id="previewArea">
+        <h3 style="color:#ff4f9b; margin:0 0 10px">Preview 💌</h3>
+        <div><b>From:</b> <span id="previewFrom"></span></div>
+        <div><b>To:</b> <span id="previewTo"></span></div>
+        <p id="previewMsg" style="white-space:pre-wrap"></p>
+      </div>
+
+      <div class="compliments-box" id="compBox" style="display:none">
+        <h3 style="color:#ff4f9b; margin:0 0 10px">Gentleman Compliments 🤍</h3>
+        <div id="compList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const compliments = [
+      "You make everything feel softer and calmer.",
+      "Your presence is literally healing.",
+      "You deserve someone who always speaks gently to you.",
+      "You're the kind of person people feel lucky to know.",
+      "Your smile fixes my entire day.",
+      "You have the softest, purest heart.",
+      "You make this world prettier just by being in it.",
+    ];
+    const sorryLines = [
+      "I know I hurt you and I regret it deeply. Please forgive me.",
+      "My tone wasn’t okay — you didn’t deserve that. I’m sorry.",
+      "I’m trying to be a better man, and losing you is not an option.",
+      "You matter to me more than my ego. I’m genuinely sorry.",
+      "I was wrong. And I admit it without excuses — forgive me.",
+    ];
+
+    $('compBtn').onclick = () => {
+      const box = $('compBox');
+      const list = $('compList');
+      list.innerHTML = '';
+      compliments.forEach(c => {
+        const div = document.createElement('div');
+        div.className = 'compliment-line';
+        div.textContent = c;
+        list.appendChild(div);
+      });
+      box.style.display = 'block';
+      box.scrollIntoView({behavior:'smooth'});
+    };
+
+    $('randomBtn').onclick = () => {
+      const line = sorryLines[Math.floor(Math.random()*sorryLines.length)];
+      $('message').value = line;
+    };
+
+    const canvas = $('confetti');
+    const ctx = canvas.getContext('2d');
+    function resize(){canvas.width = innerWidth; canvas.height = innerHeight;} resize(); addEventListener('resize', resize);
+    function confetti(){
+      let pieces = [];
+      for(let i=0;i<120;i++){
+        pieces.push({x:Math.random()*canvas.width, y:Math.random()*-canvas.height, s:Math.random()*6+4});
+      }
+      let int = setInterval(()=>{
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        pieces.forEach(p=>{
+          ctx.fillStyle = `rgba(255,150,200,${Math.random()})`;
+          ctx.beginPath(); ctx.arc(p.x,p.y,p.s,0,Math.PI*2); ctx.fill();
+          p.y += p.s + 1;
+          if(p.y > canvas.height) p.y = -10;
+        });
+      },16);
+      setTimeout(()=>{clearInterval(int); ctx.clearRect(0,0,canvas.width,canvas.height)},3000);
+    }
+
+    $('sendBtn').onclick = () => {
+      const to = $('toName').value;
+      const from = $('fromName').value;
+      const msg = $('message').value.replace('{to}', to);
+      $('previewTo').textContent = to;
+      $('previewFrom').textContent = from;
+      $('previewMsg').textContent = msg;
+      $('previewArea').style.display = 'block';
+      confetti();
+    };
+  </script>
+</body>
+</html>
